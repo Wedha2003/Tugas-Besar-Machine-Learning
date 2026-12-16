@@ -27,22 +27,18 @@
       <section v-show="tab === 'prediksi'">
         <div class="hero">
           <div class="hero-copy">
-            <div class="eyebrow"><span class="sparkle">✳</span> TEMUKAN ESTIMASI YANG TEPAT</div>
-            <h1>Cari kos lebih yakin,<br><em>mulai dari harga.</em></h1>
-            <p>Kenali perkiraan harga sewa kos di Jabodetabek berdasarkan lokasi, ukuran, dan fasilitas yang kamu inginkan.</p>
+            <div class="eyebrow"><span class="sparkle">✳</span> PANDUAN HARGA KOS JABODETABEK</div>
+            <h1>Ruang yang tepat,<br><em>harga yang terukur.</em></h1>
+            <p>Temukan gambaran harga kos yang sesuai dengan kebutuhanmu. Mulai dari lokasi, ukuran kamar, hingga fasilitas pilihan.</p>
             <div class="hero-proof"><span class="proof-icon">✦</span><span>Didukung machine learning <i>·</i> Berdasarkan data kos Jabodetabek</span></div>
           </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-            <div class="art-card"><div class="art-card-top"><span class="art-mini-icon">⌂</span><span>ESTIMASI KOS</span><span class="art-dots">•••</span></div><div class="art-lines"><span></span><span></span></div><div class="art-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="art-card-bottom"><span>HARGA PER BULAN</span><strong>Lebih terencana <b>↗</b></strong></div></div>
-            <div class="art-badge">✳ <span>Lebih mudah<br><b>ambil keputusan</b></span></div>
-          </div>
+          <div class="hero-caption" aria-hidden="true"><span>RUANG UNTUK HIDUP LEBIH BAIK</span><strong>01 / 03</strong></div>
         </div>
 
-        <div class="section-heading"><div><div class="eyebrow dark">KALKULATOR HARGA</div><h2>Yuk, hitung estimasi kosmu.</h2><p>Isi detail di bawah untuk melihat perkiraan harga per bulan.</p></div><div class="step-label"><span>01</span> / 02 &nbsp; DETAIL KOS</div></div>
+        <div class="section-heading"><div><div class="eyebrow dark">KALKULATOR HARGA</div><h2>Mulai dari ruang yang kamu cari.</h2><p>Isi detail di bawah untuk melihat perkiraan harga per bulan.</p></div><div class="step-label"><span>01</span> / 02 &nbsp; DETAIL KOS</div></div>
         <div class="workspace">
           <form class="card form-card" @submit.prevent="predict">
-            <div class="card-heading"><div class="heading-icon">⌂</div><div><h3>Detail kos</h3><p>Ceritakan kos yang kamu cari</p></div><span class="required-note">* Wajib diisi</span></div>
+            <div class="card-heading"><div class="heading-icon">⌂</div><div><h3>Detail kos</h3><p>Sesuaikan dengan kebutuhanmu</p></div><span class="required-note">* Wajib diisi</span></div>
             <div class="divider"></div>
             <div class="form-section-title"><span>01</span><div><h4>Lokasi &amp; kamar</h4><p>Mulai dengan informasi dasar kos.</p></div></div>
             <div class="field-grid">
@@ -95,7 +91,7 @@
     <div class="state-card" v-else-if="metaError" role="alert"><h2>Data belum bisa dimuat.</h2><p>Periksa koneksi lalu coba lagi.</p><button @click="loadMeta">Coba lagi ↗</button></div>
     <div class="state-card" v-else role="status"><div class="spinner"></div><p>Menyiapkan kalkulator untukmu...</p></div>
   </main>
-  <footer class="footer"><div class="container footer-inner"><div><a class="brand footer-brand" href="#beranda"><span class="brand-icon">⌂</span><span>KosKira<span class="brand-dot">.</span></span></a><p>Keputusan lebih baik dimulai dari perkiraan.</p></div><div class="footer-right"><strong>PROYEK MACHINE LEARNING</strong><p>Wedha Tama Putra · 202343501526<br>Teknik Informatika, Universitas Indraprasta PGRI</p></div></div><div class="container footer-bottom"><span>© KosKira · Tugas Besar Machine Learning</span><span>Dibuat untuk membantu, bukan menggantikan risetmu.</span></div></footer>
+  <footer class="footer"><div class="container footer-inner"><div><a class="brand footer-brand" href="#beranda"><span class="brand-icon">⌂</span><span>KosKira<span class="brand-dot">.</span></span></a><p>Temukan ruang yang terasa tepat untukmu.</p></div><div class="footer-right"><strong>PROYEK MACHINE LEARNING</strong><p>Wedha Tama Putra · 202343501526<br>Teknik Informatika, Universitas Indraprasta PGRI</p></div></div><div class="container footer-bottom"><span>© KosKira · Tugas Besar Machine Learning</span><span>Dibuat untuk membantu, bukan menggantikan risetmu.</span></div></footer>
 </div>
 {% endraw %}
 <script src="{{ url_for('static', filename='js/vue.global.prod.js') }}"></script>
