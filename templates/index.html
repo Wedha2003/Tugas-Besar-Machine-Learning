@@ -3,98 +3,99 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prediksi Harga Sewa Kos Jabodetabek</title>
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="Perkirakan harga sewa kos bulanan di Jabodetabek berdasarkan lokasi dan fasilitas.">
+  <title>KosKira — Estimasi Harga Kos Jabodetabek</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 {% raw %}
 <div id="app" v-cloak>
-  <header class="top">
-    <div class="wrap">
-      <p class="eyebrow">Tugas Besar Machine Learning</p>
-      <h1>Prediksi Harga Sewa Kos di Jabodetabek</h1>
-      <p class="sub">Estimasi harga sewa per bulan berdasarkan lokasi, ukuran kamar, dan fasilitas, memakai Random Forest Regression dan Gradient Boosting.</p>
-      <nav class="tabs">
-        <button :class="{on: tab==='prediksi'}" @click="tab='prediksi'">Prediksi</button>
-        <button :class="{on: tab==='model'}" @click="tab='model'">Tentang Model</button>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#beranda" aria-label="KosKira beranda"><span class="brand-icon">⌂</span><span>KosKira<span class="brand-dot">.</span></span></a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <button :class="{active: tab === 'prediksi'}" @click="tab = 'prediksi'">Kalkulator</button>
+        <button :class="{active: tab === 'model'}" @click="tab = 'model'">Tentang model</button>
       </nav>
+      <span class="header-tag"><span></span> PREDIKSI BERBASIS DATA</span>
     </div>
   </header>
 
-  <main class="wrap" v-if="meta">
-    <section v-show="tab==='prediksi'" class="grid">
-      <div class="card">
-        <h2>Data Kos</h2>
-        <div class="row2">
-          <label>Wilayah
-            <select v-model="form.region" @change="form.kecamatan=''">
-              <option value="" disabled>Pilih wilayah</option>
-              <option v-for="r in meta.regions" :key="r">{{ r }}</option>
-            </select>
-          </label>
-          <label>Kecamatan
-            <input list="kec" v-model="form.kecamatan" placeholder="Ketik / pilih kecamatan" :disabled="!form.region">
-            <datalist id="kec"><option v-for="k in kecList" :key="k" :value="k"></option></datalist>
-          </label>
-        </div>
-        <div class="row2">
-          <label>Tipe kos
-            <select v-model="form.tipe_kos"><option v-for="t in meta.tipe_kos" :key="t">{{ t }}</option></select>
-          </label>
-          <label>Luas kamar (m²)
-            <input type="number" min="4" max="60" step="0.5" v-model.number="form.luas_kamar">
-          </label>
-        </div>
-        <label class="check"><input type="checkbox" v-model="form.listrik"> Harga sudah termasuk listrik</label>
-
-        <h3>Fasilitas <span class="muted">({{ form.fasilitas.length }} dipilih)</span></h3>
-        <input class="search" v-model="q" placeholder="Cari fasilitas...">
-        <div class="chips">
-          <label v-for="f in shownFac" :key="f.key" class="chip" :class="{on: form.fasilitas.includes(f.key)}">
-            <input type="checkbox" :value="f.key" v-model="form.fasilitas"> {{ f.label }}
-          </label>
+  <main id="beranda" class="container">
+    <div v-if="meta">
+      <section v-show="tab === 'prediksi'">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="sparkle">✳</span> TEMUKAN ESTIMASI YANG TEPAT</div>
+            <h1>Cari kos lebih yakin,<br><em>mulai dari harga.</em></h1>
+            <p>Kenali perkiraan harga sewa kos di Jabodetabek berdasarkan lokasi, ukuran, dan fasilitas yang kamu inginkan.</p>
+            <div class="hero-proof"><span class="proof-icon">✦</span><span>Didukung machine learning <i>·</i> Berdasarkan data kos Jabodetabek</span></div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-card"><div class="art-card-top"><span class="art-mini-icon">⌂</span><span>ESTIMASI KOS</span><span class="art-dots">•••</span></div><div class="art-lines"><span></span><span></span></div><div class="art-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="art-card-bottom"><span>HARGA PER BULAN</span><strong>Lebih terencana <b>↗</b></strong></div></div>
+            <div class="art-badge">✳ <span>Lebih mudah<br><b>ambil keputusan</b></span></div>
+          </div>
         </div>
 
-        <h3>Model</h3>
-        <div class="seg">
-          <button v-for="m in meta.models" :key="m" :class="{on: form.model===m}" @click="form.model=m">{{ m }}</button>
-        </div>
-        <button class="go" :disabled="loading || !form.region" @click="predict">{{ loading ? 'Menghitung...' : 'Prediksi Harga' }}</button>
-        <p class="err" v-if="error">{{ error }}</p>
-      </div>
+        <div class="section-heading"><div><div class="eyebrow dark">KALKULATOR HARGA</div><h2>Yuk, hitung estimasi kosmu.</h2><p>Isi detail di bawah untuk melihat perkiraan harga per bulan.</p></div><div class="step-label"><span>01</span> / 02 &nbsp; DETAIL KOS</div></div>
+        <div class="workspace">
+          <form class="card form-card" @submit.prevent="predict">
+            <div class="card-heading"><div class="heading-icon">⌂</div><div><h3>Detail kos</h3><p>Ceritakan kos yang kamu cari</p></div><span class="required-note">* Wajib diisi</span></div>
+            <div class="divider"></div>
+            <div class="form-section-title"><span>01</span><div><h4>Lokasi &amp; kamar</h4><p>Mulai dengan informasi dasar kos.</p></div></div>
+            <div class="field-grid">
+              <label>Wilayah <b>*</b><select v-model="form.region" @change="form.kecamatan = ''" required><option value="" disabled>Pilih wilayah</option><option v-for="r in meta.regions" :key="r">{{ r }}</option></select></label>
+              <label>Kecamatan <span class="optional">(opsional)</span><input list="kec" v-model="form.kecamatan" placeholder="Ketik atau pilih kecamatan" :disabled="!form.region"><datalist id="kec"><option v-for="k in kecList" :key="k" :value="k"></option></datalist></label>
+              <label>Tipe kos <b>*</b><select v-model="form.tipe_kos" required><option v-for="t in meta.tipe_kos" :key="t">{{ t }}</option></select></label>
+              <label>Luas kamar <b>*</b><div class="input-unit"><input type="number" min="4" max="60" step="0.5" v-model.number="form.luas_kamar" required><span>m²</span></div><small>Antara 4–60 m²</small></label>
+            </div>
+            <label class="electric"><input type="checkbox" v-model="form.listrik"><span class="electric-icon">ϟ</span><span><strong>Termasuk listrik</strong><small>Centang jika biaya listrik sudah termasuk sewa</small></span></label>
+            <div class="divider"></div>
+            <div class="form-section-title"><span>02</span><div><h4>Fasilitas pilihan</h4><p>Pilih fasilitas yang tersedia di kos.</p></div><span class="count">{{ form.fasilitas.length }} dipilih</span></div>
+            <div class="search-wrap"><span>⌕</span><input type="search" v-model="q" placeholder="Cari fasilitas..." aria-label="Cari fasilitas"></div>
+            <div class="chips"><label v-for="f in shownFac" :key="f.key" class="chip" :class="{on: form.fasilitas.includes(f.key)}"><input type="checkbox" :value="f.key" v-model="form.fasilitas"><span class="chip-mark">{{ form.fasilitas.includes(f.key) ? '✓' : '+' }}</span>{{ f.label }}</label><p v-if="!shownFac.length" class="no-results">Fasilitas tidak ditemukan.</p></div>
+            <div class="divider"></div>
+            <div class="model-heading"><div><h4>Model prediksi</h4><p>Pilih algoritma yang ingin digunakan.</p></div></div>
+            <div class="seg"><button type="button" v-for="m in meta.models" :key="m" :class="{on: form.model === m}" :aria-pressed="form.model === m" @click="form.model = m"><span class="radio-dot"></span>{{ m }}</button></div>
+            <button class="go" type="submit" :disabled="loading || !form.region"><span>{{ loading ? 'Sedang menghitung...' : 'Hitung estimasi harga' }}</span><span aria-hidden="true">↗</span></button>
+            <p class="err" v-if="error" role="alert">{{ error }}</p>
+            <p class="form-foot">✧ &nbsp; Estimasi dibuat berdasarkan data dan model machine learning.</p>
+          </form>
 
-      <aside class="card result">
-        <h2>Hasil Prediksi</h2>
-        <div v-if="!hasil" class="empty">Isi data kos di sebelah kiri, lalu tekan <b>Prediksi Harga</b>.</div>
-        <div v-else>
-          <p class="muted">Estimasi harga sewa per bulan</p>
-          <p class="price">{{ hasil.prediksi_rp }}</p>
-          <p class="range">Kisaran wajar: {{ hasil.bawah_rp }} – {{ hasil.atas_rp }}</p>
-          <ul class="facts">
-            <li><span>Model</span><b>{{ hasil.model }}</b></li>
-            <li><span>Median kos di {{ form.region }}</span><b>{{ hasil.median_wilayah_rp }}</b></li>
-          </ul>
-          <p class="note">Kisaran dihitung dari rata-rata kesalahan model (MAE) pada data uji, jadi hanya perkiraan.</p>
+          <aside class="result-column" aria-live="polite">
+            <div class="result-card">
+              <div class="result-top"><span>HASIL ESTIMASI</span><span class="result-top-icon">↗</span></div>
+              <template v-if="!hasil">
+                <div class="empty-art"><div class="empty-house">⌂</div><span class="empty-spark one">✳</span><span class="empty-spark two">✦</span></div>
+                <h3>Harga kosmu<br>menunggu di sini.</h3><p>Lengkapi detail kos, lalu hitung estimasi untuk melihat hasilnya.</p>
+                <div class="empty-line"></div><div class="empty-bottom"><span>ESTIMASI PER BULAN</span><strong>Rp —</strong></div>
+              </template>
+              <template v-else>
+                <div class="result-ready"><span class="ready-badge">✓ &nbsp; ESTIMASI SELESAI</span><p>Perkiraan harga sewa</p><div class="price">{{ hasil.prediksi_rp }}</div><span class="per-month">per bulan</span></div>
+                <div class="range-box"><span>KISARAN ESTIMASI</span><strong>{{ hasil.bawah_rp }} – {{ hasil.atas_rp }}</strong></div>
+                <div class="result-fact"><span>Model prediksi</span><strong>{{ hasil.model }}</strong></div><div class="result-fact"><span>Median {{ hasil.region }}</span><strong>{{ hasil.median_wilayah_rp }}</strong></div>
+                <p class="result-note">Kisaran menggunakan rata-rata kesalahan model (MAE) pada data uji, bukan jaminan harga aktual.</p>
+              </template>
+            </div>
+            <div class="tip-card"><span class="tip-icon">✳</span><div><strong>Sekadar gambaran awal</strong><p>Harga sebenarnya bisa berbeda tergantung kondisi, lokasi spesifik, dan kebijakan pemilik kos.</p></div></div>
+            <div class="side-caption"><span>DATA-DRIVEN ESTIMATION</span><span>✦</span></div>
+          </aside>
         </div>
-      </aside>
-    </section>
+      </section>
 
-    <section v-show="tab==='model'" class="card">
-      <h2>Performa Model (data uji)</h2>
-      <p class="muted">Dilatih pada {{ meta.n_data }} data kos Mamikos Jabodetabek setelah preprocessing, split 80:20.</p>
-      <table>
-        <thead><tr><th>Model</th><th>R²</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr></thead>
-        <tbody>
-          <tr v-for="(v, k) in meta.metrics" :key="k">
-            <td>{{ k }}</td><td>{{ v.R2.toFixed(3) }}</td><td>{{ rp(v.MAE) }}</td><td>{{ rp(v.RMSE) }}</td><td>{{ v.MAPE.toFixed(1) }}%</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="note">Fitur yang dipakai: wilayah, kecamatan, tipe kos, luas kamar, listrik termasuk, jumlah fasilitas, dan fasilitas kamar.</p>
-    </section>
+      <section v-show="tab === 'model'" class="model-page">
+        <div class="eyebrow dark">DI BALIK ESTIMASI</div><h1>Data yang bekerja<br><em>untuk keputusanmu.</em></h1><p class="model-intro">Kenali model machine learning yang digunakan untuk membantu memperkirakan harga sewa kos.</p>
+        <div class="model-overview"><div><span>SUMBER DATA</span><strong>Mamikos</strong><p>Listing kos Jabodetabek</p></div><div><span>JUMLAH DATA</span><strong>{{ meta.n_data.toLocaleString('id-ID') }}</strong><p>Data setelah preprocessing</p></div><div><span>PEMBAGIAN DATA</span><strong>80 : 20</strong><p>Data latih dan data uji</p></div></div>
+        <div class="card metrics-card"><div class="card-heading"><div class="heading-icon">↗</div><div><h3>Performa model</h3><p>Hasil evaluasi pada data uji</p></div></div><div class="table-wrap"><table><thead><tr><th>MODEL</th><th>R²</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr></thead><tbody><tr v-for="(v, k) in meta.metrics" :key="k"><td><strong>{{ k }}</strong></td><td>{{ v.R2.toFixed(3) }}</td><td>{{ rp(v.MAE) }}</td><td>{{ rp(v.RMSE) }}</td><td>{{ v.MAPE.toFixed(1) }}%</td></tr></tbody></table></div><p class="metrics-note">R² menunjukkan kecocokan model; MAE, RMSE, dan MAPE menunjukkan besar kesalahan prediksi. Hasil prediksi tetap merupakan perkiraan.</p></div>
+        <div class="feature-note"><span>✳</span><div><strong>Apa saja yang dipertimbangkan?</strong><p>Wilayah, kecamatan, tipe kos, luas kamar, listrik, jumlah fasilitas, dan fasilitas kamar.</p></div></div>
+      </section>
+    </div>
+    <div class="state-card" v-else-if="metaError" role="alert"><h2>Data belum bisa dimuat.</h2><p>Periksa koneksi lalu coba lagi.</p><button @click="loadMeta">Coba lagi ↗</button></div>
+    <div class="state-card" v-else role="status"><div class="spinner"></div><p>Menyiapkan kalkulator untukmu...</p></div>
   </main>
-  <p class="wrap loadmsg" v-else>Memuat data...</p>
-  <footer class="wrap foot">Wedha Tama Putra – 202343501526 · Teknik Informatika, Universitas Indraprasta PGRI</footer>
+  <footer class="footer"><div class="container footer-inner"><div><a class="brand footer-brand" href="#beranda"><span class="brand-icon">⌂</span><span>KosKira<span class="brand-dot">.</span></span></a><p>Keputusan lebih baik dimulai dari perkiraan.</p></div><div class="footer-right"><strong>PROYEK MACHINE LEARNING</strong><p>Wedha Tama Putra · 202343501526<br>Teknik Informatika, Universitas Indraprasta PGRI</p></div></div><div class="container footer-bottom"><span>© KosKira · Tugas Besar Machine Learning</span><span>Dibuat untuk membantu, bukan menggantikan risetmu.</span></div></footer>
 </div>
 {% endraw %}
 <script src="{{ url_for('static', filename='js/vue.global.prod.js') }}"></script>
