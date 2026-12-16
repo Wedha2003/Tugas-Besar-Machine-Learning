@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="theme-color" content="#f3f0eb">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/logo-mark.svg') }}">
   <meta name="description" content="Perkirakan harga sewa kos bulanan di Jabodetabek berdasarkan lokasi dan fasilitas.">
   <title>KosKira — Estimasi Harga Kos Jabodetabek</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
@@ -13,7 +14,7 @@
 <div id="app" v-cloak>
   <header class="header">
     <div class="container header-inner">
-      <a class="brand" href="#beranda" aria-label="KosKira beranda"><span class="brand-icon">⌂</span><span>KosKira<span class="brand-dot">.</span></span></a>
+      <a class="brand" href="#beranda" aria-label="KosKira beranda"><img class="brand-logo" src="/static/images/logo-mark.svg" alt="" width="38" height="38"><span>KosKira<span class="brand-dot">.</span></span></a>
       <nav class="nav" aria-label="Navigasi utama">
         <button :class="{active: tab === 'prediksi'}" @click="tab = 'prediksi'">Kalkulator</button>
         <button :class="{active: tab === 'model'}" @click="tab = 'model'">Tentang model</button>
@@ -91,7 +92,7 @@
     <div class="state-card" v-else-if="metaError" role="alert"><h2>Data belum bisa dimuat.</h2><p>Periksa koneksi lalu coba lagi.</p><button @click="loadMeta">Coba lagi ↗</button></div>
     <div class="state-card" v-else role="status"><div class="spinner"></div><p>Menyiapkan kalkulator untukmu...</p></div>
   </main>
-  <footer class="footer"><div class="container footer-inner"><div><a class="brand footer-brand" href="#beranda"><span class="brand-icon">⌂</span><span>KosKira<span class="brand-dot">.</span></span></a><p>Temukan ruang yang terasa tepat untukmu.</p></div><div class="footer-right"><strong>PROYEK MACHINE LEARNING</strong><p>Wedha Tama Putra · 202343501526<br>Teknik Informatika, Universitas Indraprasta PGRI</p></div></div><div class="container footer-bottom"><span>© KosKira · Tugas Besar Machine Learning</span><span>Dibuat untuk membantu, bukan menggantikan risetmu.</span></div></footer>
+  <footer class="footer"><div class="container footer-inner"><div><a class="brand footer-brand" href="#beranda"><img class="brand-logo" src="/static/images/logo-mark.svg" alt="" width="38" height="38"><span>KosKira<span class="brand-dot">.</span></span></a><p>Temukan ruang yang terasa tepat untukmu.</p></div><div class="footer-right"><strong>PROYEK MACHINE LEARNING</strong><p>Wedha Tama Putra · 202343501526<br>Teknik Informatika, Universitas Indraprasta PGRI</p></div></div><div class="container footer-bottom"><span>© KosKira · Tugas Besar Machine Learning</span><span>Dibuat untuk membantu, bukan menggantikan risetmu.</span></div></footer>
 </div>
 {% endraw %}
 <script src="{{ url_for('static', filename='js/vue.global.prod.js') }}"></script>
