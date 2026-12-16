@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "app.py": {
+      "excludeFiles": "{screenshots/**,data/**,public/**,*.ipynb,README.md}"
+    }
+  }
+}
