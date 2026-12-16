@@ -5,6 +5,8 @@ Wedha Tama Putra · 202343501526 · Teknik Informatika, Universitas Indraprasta 
 
 KosKira membantu pengguna memperoleh gambaran harga kos berdasarkan lokasi, tipe dan luas kamar, listrik, serta fasilitas. Aplikasi menggunakan dua model regresi, **Random Forest** dan **Gradient Boosting**, yang dapat dipilih pengguna melalui antarmuka web.
 
+**Demo:** https://tugas-besar-machine-learning.vercel.app/
+
 > Hasil aplikasi merupakan **perkiraan berdasarkan data historis**, bukan harga resmi atau jaminan harga kos yang tersedia saat ini.
 
 ## Ringkasan
