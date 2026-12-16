@@ -39,7 +39,7 @@
         <div class="section-heading"><div><div class="eyebrow dark">KALKULATOR HARGA</div><h2>Mulai dari ruang yang kamu cari.</h2><p>Isi detail di bawah untuk melihat perkiraan harga per bulan.</p></div><div class="step-label"><span>01</span> / 02 &nbsp; DETAIL KOS</div></div>
         <div class="workspace">
           <form class="card form-card" @submit.prevent="predict">
-            <div class="card-heading"><div class="heading-icon">⌂</div><div><h3>Detail kos</h3><p>Sesuaikan dengan kebutuhanmu</p></div><span class="required-note">* Wajib diisi</span></div>
+            <div class="card-heading"><div class="heading-icon house-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 14.5 16 5l11 9.5M8.5 13v13h15V13M13 26v-8h6v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h3>Detail kos</h3><p>Sesuaikan dengan kebutuhanmu</p></div><span class="required-note">* Wajib diisi</span></div>
             <div class="divider"></div>
             <div class="form-section-title"><span>01</span><div><h4>Lokasi &amp; kamar</h4><p>Mulai dengan informasi dasar kos.</p></div></div>
             <div class="field-grid">
@@ -65,7 +65,7 @@
             <div class="result-card">
               <div class="result-top"><span>HASIL ESTIMASI</span><span class="result-top-icon">↗</span></div>
               <template v-if="!hasil">
-                <div class="empty-art"><div class="empty-house">⌂</div><span class="empty-spark one">✳</span><span class="empty-spark two">✦</span></div>
+                <div class="empty-art"><div class="empty-house"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 14.5 16 5l11 9.5M8.5 13v13h15V13M13 26v-8h6v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="empty-spark one">✳</span><span class="empty-spark two">✦</span></div>
                 <h3>Harga kosmu<br>menunggu di sini.</h3><p>Lengkapi detail kos, lalu hitung estimasi untuk melihat hasilnya.</p>
                 <div class="empty-line"></div><div class="empty-bottom"><span>ESTIMASI PER BULAN</span><strong>Rp —</strong></div>
               </template>
@@ -86,6 +86,11 @@
         <div class="eyebrow dark">DI BALIK ESTIMASI</div><h1>Data yang bekerja<br><em>untuk keputusanmu.</em></h1><p class="model-intro">Kenali model machine learning yang digunakan untuk membantu memperkirakan harga sewa kos.</p>
         <div class="model-overview"><div><span>SUMBER DATA</span><strong>Mamikos</strong><p>Listing kos Jabodetabek</p></div><div><span>JUMLAH DATA</span><strong>{{ meta.n_data.toLocaleString('id-ID') }}</strong><p>Data setelah preprocessing</p></div><div><span>PEMBAGIAN DATA</span><strong>80 : 20</strong><p>Data latih dan data uji</p></div></div>
         <div class="card metrics-card"><div class="card-heading"><div class="heading-icon">↗</div><div><h3>Performa model</h3><p>Hasil evaluasi pada data uji</p></div></div><div class="table-wrap"><table><thead><tr><th>MODEL</th><th>R²</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr></thead><tbody><tr v-for="(v, k) in meta.metrics" :key="k"><td><strong>{{ k }}</strong></td><td>{{ v.R2.toFixed(3) }}</td><td>{{ rp(v.MAE) }}</td><td>{{ rp(v.RMSE) }}</td><td>{{ v.MAPE.toFixed(1) }}%</td></tr></tbody></table></div><p class="metrics-note">R² menunjukkan kecocokan model; MAE, RMSE, dan MAPE menunjukkan besar kesalahan prediksi. Hasil prediksi tetap merupakan perkiraan.</p></div>
+        <div class="algorithms-heading"><div class="eyebrow dark">KENALI ALGORITMANYA</div><h2>Dua cara membaca pola harga.</h2><p>Kedua model menggunakan informasi kos yang sama untuk menghasilkan estimasi harga.</p></div>
+        <div class="algorithm-grid">
+          <article class="algorithm-card"><div class="algorithm-number">01 <span>ENSEMBLE LEARNING</span></div><h3>Random Forest</h3><p>Random Forest menggabungkan banyak pohon keputusan yang dilatih dari sampel data yang berbeda. Setiap pohon membuat prediksi, lalu hasilnya dirata-ratakan untuk memperoleh estimasi akhir.</p><div class="algorithm-highlight"><strong>Mengapa digunakan?</strong><span>Membantu menangkap hubungan kompleks antara lokasi, luas, fasilitas, dan harga tanpa bergantung pada satu pohon saja.</span></div></article>
+          <article class="algorithm-card"><div class="algorithm-number">02 <span>BOOSTING</span></div><h3>Gradient Boosting</h3><p>Gradient Boosting membangun pohon keputusan secara bertahap. Setiap pohon baru membantu memperbaiki kesalahan prediksi dari gabungan pohon sebelumnya.</p><div class="algorithm-highlight"><strong>Mengapa digunakan?</strong><span>Dapat mempelajari pola harga yang kompleks dengan menyempurnakan prediksi secara bertahap.</span></div></article>
+        </div>
         <div class="feature-note"><span>✳</span><div><strong>Apa saja yang dipertimbangkan?</strong><p>Wilayah, kecamatan, tipe kos, luas kamar, listrik, jumlah fasilitas, dan fasilitas kamar.</p></div></div>
       </section>
     </div>
